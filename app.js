@@ -5,10 +5,14 @@ const el = (tag, texte, classe) => { const e = document.createElement(tag); if (
 const mettre = (id, t) => { $(id).textContent = t; };
 /* Démonstration : la cérémonie est toujours dans 3 jours, la naissance il y a 3 jours */
 const JOUR = 864e5, dans = (n, iso) => new Date(new Date(Date.now() + n * JOUR).toISOString().slice(0, 10) + iso.slice(10));
-const debut = C.dateAuto ? dans(3, C.debut) : new Date(C.debut), fin = C.dateAuto ? dans(3, C.fin) : new Date(C.fin);
+const apercu = C.demo && new URLSearchParams(location.search).has("apres"), ecart = apercu ? 0 : 3;
+const [debut, fin, annonce] = [C.debut, C.fin, C.annonce].map(d => C.dateAuto ? dans(ecart, d) : new Date(d));
+/* Le prénom reste secret jusqu'à l'annonce */
+const devoile = Boolean(C.prenom) && (apercu || Date.now() >= annonce);
+const nomAffiche = devoile ? C.prenom : C.secret.titre;
+const dePrenom = devoile ? (/^[aeiouyhéèêàâîïôû]/i.test(C.prenom) ? "d'" : "de ") + C.prenom : C.secret.message;
 const naissance = C.dateAuto ? new Date(debut - 6 * JOUR) : new Date(C.naissance + "T12:00:00Z");
 const nomJour = (d, w) => new Intl.DateTimeFormat("fr-FR", { weekday: w || "long", timeZone: "Africa/Ouagadougou" }).format(d);
-const dePrenom = (/^[aeiouyhéèêàâîïôû]/i.test(C.prenom) ? "d'" : "de ") + C.prenom;
 const dateLongue = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Ouagadougou" }).format(debut);
 const Date1 = dateLongue[0].toUpperCase() + dateLongue.slice(1);
 const wa = (numero, texte) => "https://wa.me/" + String(numero).replace(/\D/g, "") + "?text=" + encodeURIComponent(texte);
@@ -16,13 +20,18 @@ const versMaps = lieu => "https://www.google.com/maps/dir/?api=1&destination=" +
 
 
 /* Textes */
-mettre("logo", C.prenom); mettre("prenom", C.prenom); mettre("date", Date1 + ", " + C.ville);
-mettre("salut", C.salut); mettre("mot", C.mot); mettre("parents", C.parents); mettre("tenue", C.tenue); mettre("label-voeu", "Une doua pour " + C.prenom + " (facultatif)");
+mettre("logo", nomAffiche); mettre("prenom", nomAffiche); mettre("date", Date1 + ", " + C.ville);
+mettre("salut", C.salut); mettre("mot", devoile ? C.motApres : C.mot); mettre("parents", C.parents); mettre("tenue", C.tenue); mettre("label-voeu", "Une doua pour " + (devoile ? C.prenom : C.secret.pour) + " (facultatif)");
 mettre("cadeau-titre", C.cadeau.titre); mettre("cadeau-texte", C.cadeau.texte); mettre("limite", "avant " + nomJour(new Date(debut - JOUR)) + " soir");
-mettre("pied-noms", C.prenom); mettre("pied-date", "Baptême, " + dateLongue + ", " + C.ville);
-mettre("arabe", C.prenomArabe || ""); $("arabe").hidden = !C.prenomArabe;
+mettre("pied-noms", nomAffiche); mettre("pied-date", "Baptême, " + dateLongue + ", " + C.ville);
+mettre("arabe", devoile ? C.prenomArabe : ""); $("arabe").hidden = !devoile || !C.prenomArabe;
+if (devoile) { document.title = "Le baptême " + dePrenom; mettre("consigne", "Vous n'avez pas encore répondu ? Écrivez-nous, même pour une simple doua."); }
 if (C.photos.bebe) { $("bebe").src = C.photos.bebe; $("bebe").alt = C.descriptions.bebe; } else $("bebe").hidden = true;
-if (C.homonyme) {
+if (!devoile) {
+  mettre("homonyme-titre", C.secret.question); mettre("homonyme-texte", C.secret.texte);
+  mettre("homonyme-sens", "Revenez sur cette page " + nomJour(annonce) + " à partir de " + annonce.getUTCHours() + " h : son prénom y sera brodé.");
+  $("photo-homonyme").hidden = true; $("cachette").hidden = false; $("voir-apres").hidden = !C.demo;
+} else if (C.homonyme) {
   mettre("homonyme-titre", C.homonyme.titre); mettre("homonyme-texte", C.homonyme.texte); mettre("homonyme-sens", C.homonyme.sens);
   if (C.photos.homonyme) { $("photo-homonyme").src = C.photos.homonyme; $("photo-homonyme").alt = C.descriptions.homonyme; } else { $("arche").hidden = true; $("homonyme").classList.add("seul"); }
 } else { $("homonyme").hidden = true; $("lien-homonyme").hidden = true; }
@@ -38,10 +47,13 @@ $("signe").hidden = !C.signature.texte;
 const invite = (new URLSearchParams(location.search).get("invite") || "").trim().slice(0, 60);
 mettre("pour", invite ? invite + ", venez à son baptême" : "Venez à son baptême");
 if (invite) $("nom").value = invite;
-mettre("voile-texte", (invite ? invite + ", une" : "Une") + " petite fille est née. Le septième jour, on dit son prénom.");
+mettre("voile-texte", (t => invite ? invite + ", " + t : t[0].toUpperCase() + t.slice(1))(devoile ? C.ouvertureApres : C.secret.ouverture));
 
 /* Temps restant, en une phrase */
-const jours = Math.ceil((debut - Date.now()) / 864e5);
+const jours = Math.floor(debut / JOUR) - Math.floor(Date.now() / JOUR);
+if (jours < 0) mettre("pour", "Son baptême a eu lieu");
+if (devoile) mettre("ouvrir", "Découvrir son prénom");
+mettre("chut", devoile ? "" : "Son prénom sera dit ce matin-là."); $("chut").hidden = devoile;
 mettre("attente", jours > 1 ? "Dans " + jours + " jours, à " + C.programme[0].heure : jours === 1 ? "C'est demain, à " + C.programme[0].heure : jours === 0 ? "C'est aujourd'hui" : "Merci d'avoir été là");
 
 /* Prénom long : il rétrécit pour tenir sur l'écran */
@@ -99,7 +111,7 @@ const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* Agenda (.ics : iPhone, Android, ordinateur) */
 $("agenda").addEventListener("click", () => {
   const f = d => new Date(d).toISOString().replace(/[-:]|\.\d{3}/g, ""), s = t => t.replace(/([\\,;])/g, "\\$1");
-  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Invitation//FR", "BEGIN:VEVENT", "UID:" + f(debut) + "@invitation", "DTSTAMP:" + f(Date.now()), "DTSTART:" + f(debut), "DTEND:" + f(fin), "SUMMARY:" + s("Baptême " + dePrenom), "LOCATION:" + s(C.programme[0].lieu), "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Invitation//FR", "BEGIN:VEVENT", "UID:" + f(debut) + "@invitation", "DTSTAMP:" + f(Date.now()), "DTSTART:" + f(debut), "DTEND:" + f(fin), "SUMMARY:" + s("Baptême " + (devoile ? dePrenom : C.secret.agenda)), "LOCATION:" + s(C.programme[0].lieu), "END:VEVENT", "END:VCALENDAR"].join("\r\n");
   const a = el("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "bapteme.ics"; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 });

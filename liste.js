@@ -9,7 +9,7 @@ const exemples = [
 let recues = [];
 try { const r = JSON.parse(localStorage.getItem("reponses-" + C.debut + C.noms)); if (Array.isArray(r)) recues = r; } catch {}
 const tout = [...recues.reverse(), ...(C.demo ? exemples : [])];
-$("logo").textContent = C.prenom;
+$("logo").textContent = "Baptême";
 if (C.listeEnLigne) {
   $("acces").hidden = true; $("enligne").hidden = false;
   if (/^https:\/\/docs\.google\.com\//.test(C.tableau)) $("tableau").href = C.tableau; else $("tableau").hidden = true;

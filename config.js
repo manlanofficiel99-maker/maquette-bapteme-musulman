@@ -14,13 +14,32 @@ window.INVITATION = {
   debut: "2027-01-09T07:30:00Z",
   fin: "2027-01-09T15:00:00Z",
   naissance: "2027-01-03",
+  // LE SECRET : avant cette heure, le prénom n'apparaît nulle part sur la page.
+  // Après, il se brode tout seul. Prévoyez une marge si l'imam a du retard.
+  annonce: "2027-01-09T09:00:00Z",
 
+  // Attention : une personne qui sait lire le code peut trouver le prénom ici.
+  // Pour un secret total, laissez "" et écrivez-le le jour du baptême.
   prenom: "Aminata",
   // Le prénom en arabe : faites-le vérifier par la famille. Vide = masqué.
   prenomArabe: "أمينة",
   noms: "Aminata Ouédraogo",
   parents: "Mariam et Issouf",
   ville: "Ouagadougou",
+
+  // Ce que la page affiche tant que le prénom est secret
+  secret: {
+    titre: "Notre fille",
+    ouverture: "une petite fille est née. Bientôt, vous saurez son prénom.",
+    question: "Son prénom est encore un secret",
+    texte: "Seuls ses parents le connaissent. L'imam le dira devant vous tous, le matin du baptême.",
+    message: "de votre fille",
+    agenda: "de la fille de Mariam et Issouf",
+    pour: "elle"
+  },
+  // Ce que la page dit après l'annonce
+  ouvertureApres: "elle a un prénom.",
+  motApres: "Alhamdoulillah, notre fille a un prénom. Merci à ceux qui sont venus l'entendre et prier pour elle.",
 
   salut: "Assalamou alaykoum",
   mot: "Notre fille est née, alhamdoulillah. Le septième jour, l'imam dira son prénom devant tous ceux qui l'aiment. Venez l'entendre avec nous et prier pour elle.",
@@ -29,8 +48,8 @@ window.INVITATION = {
   // certaines familles préfèrent ne pas montrer l'enfant.
   photos: { bebe: "images/bebe.webp", homonyme: "images/mamie.webp" },
   descriptions: {
-    bebe: "Aminata endormie dans son lange, posée dans un croissant de lune brodé",
-    homonyme: "La grand-mère d'Aminata, en foulard et tenue brodée"
+    bebe: "Le bébé endormi dans son lange, posé dans un croissant de lune brodé",
+    homonyme: "Sa grand-mère, en foulard et tenue brodée"
   },
 
   // La personne dont l'enfant porte le prénom. Mettez homonyme: null s'il n'y en a pas.
@@ -51,7 +70,7 @@ window.INVITATION = {
       contact: { nom: "Rasmané", accueil: "vous attend au goudron", numero: "+226 00 00 00 31" } },
     { heure: "8 h", titre: "Le prénom", lieu: "Même cour, sous la bâche", detail: "L'imam annonce le prénom et fait les douas pour l'enfant et ses parents." },
     { heure: "9 h", titre: "L'aqîqa", lieu: "Même cour", detail: "Le mouton est sacrifié. Une part est donnée aux voisins et à ceux qui en ont besoin." },
-    { heure: "13 h", titre: "Le repas", lieu: "Chez Yaaba Aminata, Tampouy", detail: "Après la prière de Zohr : riz gras au mouton, dèguè et zoom-koom bien frais.",
+    { heure: "13 h", titre: "Le repas", lieu: "Chez sa grand-mère, Tampouy", detail: "Après la prière de Zohr : riz gras au mouton, dèguè et zoom-koom bien frais.",
       recherche: "Tampouy, Ouagadougou",
       contact: { nom: "Safiatou", accueil: "vous guide jusqu'à la cour", numero: "+226 00 00 00 32" } }
   ],

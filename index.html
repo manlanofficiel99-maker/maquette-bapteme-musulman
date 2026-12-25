@@ -6,9 +6,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.google.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- À changer pour chaque client : ces lignes font l'aperçu du lien dans WhatsApp -->
-<title>Le baptême d'Aminata</title>
+<title>Le baptême de notre fille</title>
 <meta name="description" content="Le septième jour, son prénom sera dit devant vous. Date, programme, itinéraire et réponse.">
-<meta property="og:title" content="Le baptême d'Aminata">
+<meta property="og:title" content="Le baptême de notre fille">
 <meta property="og:description" content="Le septième jour, son prénom sera dit devant vous. Date, programme, itinéraire et réponse.">
 <meta property="og:image" content="https://manlanofficiel99-maker.github.io/maquette-bapteme-musulman/images/apercu.jpg">
 <meta property="og:type" content="website">
@@ -18,13 +18,13 @@
 <link rel="icon" href="images/icone.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rakkas&family=Readex+Pro:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
 
 <div class="voile" id="voile" role="dialog" aria-modal="true" aria-labelledby="voile-texte">
-  <div class="voile-milieu"><p id="voile-texte"></p><button class="btn or" id="ouvrir" type="button">Découvrir son prénom</button></div>
+  <div class="voile-milieu"><p id="voile-texte"></p><button class="btn or" id="ouvrir" type="button">Ouvrir l'invitation</button></div>
 </div>
 
 <header class="tete">
@@ -49,6 +49,7 @@
     <p class="pour" id="pour"></p>
     <p class="date" id="date"></p>
     <p id="attente"></p>
+    <p id="chut"></p>
     <p class="actions"><a class="btn or" href="#reponse">Je réponds</a><a class="btn trait" href="#programme">Le programme</a></p>
   </div>
 </section>
@@ -60,8 +61,8 @@
 </section>
 
 <section class="bande homonyme bazin" id="homonyme">
-  <div class="arche" id="arche"><img id="photo-homonyme" loading="lazy" width="900" height="1260"></div>
-  <div class="homonyme-texte"><h2 id="homonyme-titre"></h2><p id="homonyme-texte"></p><p class="sens" id="homonyme-sens"></p></div>
+  <div class="arche" id="arche"><img id="photo-homonyme" loading="lazy" width="900" height="1260"><div class="cachette bazin" id="cachette" hidden><i></i></div></div>
+  <div class="homonyme-texte"><h2 id="homonyme-titre"></h2><p id="homonyme-texte"></p><p class="sens" id="homonyme-sens"></p><a class="btn trait" id="voir-apres" href="?apres=1" hidden>Démonstration : voir la page après l'annonce</a></div>
 </section>
 
 <section class="bande programme" id="programme">
@@ -85,7 +86,7 @@
 </section>
 
 <section class="bande reponse bazin" id="reponse">
-  <div class="reponse-texte"><h2>Serez-vous là ?</h2><p>Dites-le-nous <b id="limite"></b>, pour que personne ne manque de place ni de riz gras.</p></div>
+  <div class="reponse-texte"><h2>Serez-vous là ?</h2><p id="consigne">Dites-le-nous <b id="limite"></b>, pour que personne ne manque de place ni de riz gras.</p></div>
   <form id="formulaire" method="post" novalidate>
     <div class="champ"><label for="nom">Votre nom (obligatoire)</label>
       <input id="nom" name="nom" autocomplete="name" maxlength="80" required aria-describedby="err-nom"><p class="erreur" id="err-nom"></p></div>
@@ -116,7 +117,7 @@
 </footer>
 <nav class="barre" id="barre" aria-label="Accès rapide"><a href="#reponse">Je réponds</a><a href="#lieu">Itinéraire</a><a href="#cadeau">Cadeau</a></nav>
 <noscript><p class="bande">Activez JavaScript pour afficher cette invitation.</p></noscript>
-<script src="config.js?v=1"></script>
-<script src="app.js?v=1"></script>
+<script src="config.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

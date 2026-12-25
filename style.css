@@ -252,3 +252,8 @@ th,td{text-align:left;padding:14px 12px 14px 0;border-bottom:2px solid #b9d9cb;v
   .voile.ouvert{pointer-events:none;opacity:0;transition:opacity .5s}
 }
 .lisere{fill:none;stroke:#fff0bd;stroke-width:9;stroke-dasharray:18 8}
+
+/* Le prénom secret */
+.cachette{aspect-ratio:4/5.1;display:grid;place-items:center;-webkit-mask:url(images/arche.svg) 0 0/100% 100%;mask:url(images/arche.svg) 0 0/100% 100%}
+.cachette i{width:52%;aspect-ratio:1;background:var(--fils);-webkit-mask:url(images/etoile.svg) 50%/contain no-repeat;mask:url(images/etoile.svg) 50%/contain no-repeat}
+.homonyme .btn{justify-self:start}
