@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.google.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- À changer pour chaque client : ces lignes font l'aperçu du lien dans WhatsApp -->
+<title>Le baptême d'Aminata</title>
+<meta name="description" content="Le septième jour, son prénom sera dit devant vous. Date, programme, itinéraire et réponse.">
+<meta property="og:title" content="Le baptême d'Aminata">
+<meta property="og:description" content="Le septième jour, son prénom sera dit devant vous. Date, programme, itinéraire et réponse.">
+<meta property="og:image" content="https://manlanofficiel99-maker.github.io/maquette-bapteme-musulman/images/apercu.jpg">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<!-- Fin des lignes à changer -->
+<meta name="theme-color" content="#006a4e">
+<link rel="icon" href="images/icone.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rakkas&family=Readex+Pro:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+
+<div class="voile" id="voile" role="dialog" aria-modal="true" aria-labelledby="voile-texte">
+  <div class="voile-milieu"><p id="voile-texte"></p><button class="btn or" id="ouvrir" type="button">Découvrir son prénom</button></div>
+</div>
+
+<header class="tete">
+  <a class="logo" href="#accueil" id="logo" aria-label="Accueil"></a>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu"><span aria-hidden="true">☰</span><span class="vh">Ouvrir le menu</span></button>
+  <nav id="menu" aria-label="Menu principal">
+    <button class="fermer" id="fermer" type="button"><span aria-hidden="true">×</span><span class="vh">Fermer le menu</span></button>
+    <a href="#programme">Programme</a><a href="#homonyme" id="lien-homonyme">Son prénom</a><a href="#lieu">Lieu</a><a href="#cadeau">Cadeau</a>
+    <a class="btn or" href="#reponse">Répondre</a>
+  </nav>
+</header>
+
+<main id="contenu">
+<section class="accueil bazin" id="accueil">
+  <div class="scene"><div class="berceau">
+    <svg id="ciel" viewBox="-60 -170 1320 1040" aria-hidden="true"></svg>
+    <img id="bebe" width="1180" height="727">
+    <svg id="lune" viewBox="-60 -170 1320 1040" aria-hidden="true"></svg>
+  </div></div>
+  <div class="texte">
+    <div class="titre"><p class="arabe fil" id="arabe" lang="ar" dir="rtl"></p><h1 class="fil" id="prenom"></h1><i class="aiguille" aria-hidden="true"></i></div>
+    <p class="pour" id="pour"></p>
+    <p class="date" id="date"></p>
+    <p id="attente"></p>
+    <p class="actions"><a class="btn or" href="#reponse">Je réponds</a><a class="btn trait" href="#programme">Le programme</a></p>
+  </div>
+</section>
+
+<section class="bande mot" id="mot-section">
+  <div><h2 id="salut"></h2><p class="signe" id="parents"></p></div>
+  <p id="mot"></p>
+  <ol class="sept" id="sept"></ol>
+</section>
+
+<section class="bande homonyme bazin" id="homonyme">
+  <div class="arche" id="arche"><img id="photo-homonyme" loading="lazy" width="900" height="1260"></div>
+  <div class="homonyme-texte"><h2 id="homonyme-titre"></h2><p id="homonyme-texte"></p><p class="sens" id="homonyme-sens"></p></div>
+</section>
+
+<section class="bande programme" id="programme">
+  <div class="prog-tete"><div><h2>Le matin du septième jour</h2><p id="tenue"></p></div><button class="btn trait" id="agenda" type="button">Ajouter à mon agenda</button></div>
+  <div class="course" id="course"><div class="couture" aria-hidden="true"></div><i class="aiguille" aria-hidden="true"></i><ol class="etapes" id="etapes"></ol></div>
+</section>
+
+<section class="lieu bazin" id="lieu">
+  <div class="bande">
+    <h2>Où venir le matin</h2>
+    <p class="gros" id="lieu-nom"></p><p id="lieu-adresse"></p><p id="lieu-repere"></p>
+    <a class="btn or" id="itineraire" target="_blank" rel="noopener noreferrer">Ouvrir l'itinéraire</a>
+  </div>
+  <iframe id="carte" title="Carte Google Maps du lieu" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
+</section>
+
+<section class="bande cadeau bazin" id="cadeau">
+  <div class="cadeau-texte"><h2 id="cadeau-titre"></h2><p id="cadeau-texte"></p></div>
+  <div class="comptes" id="comptes"></div>
+  <p class="vh" id="annonce" role="status"></p>
+</section>
+
+<section class="bande reponse bazin" id="reponse">
+  <div class="reponse-texte"><h2>Serez-vous là ?</h2><p>Dites-le-nous <b id="limite"></b>, pour que personne ne manque de place ni de riz gras.</p></div>
+  <form id="formulaire" method="post" novalidate>
+    <div class="champ"><label for="nom">Votre nom (obligatoire)</label>
+      <input id="nom" name="nom" autocomplete="name" maxlength="80" required aria-describedby="err-nom"><p class="erreur" id="err-nom"></p></div>
+    <fieldset class="champ"><legend>Votre réponse (obligatoire)</legend>
+      <div class="choix"><label><input type="radio" name="vient" value="oui" required aria-describedby="err-vient"> Nous serons là</label><label><input type="radio" name="vient" value="non" required aria-describedby="err-vient"> Nous ne pourrons pas</label></div>
+      <p class="erreur" id="err-vient"></p></fieldset>
+    <div class="champ" id="bloc-nombre"><label for="nombre">Nombre de personnes, vous compris</label>
+      <select id="nombre" name="nombre"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+    <div class="champ"><label for="message" id="label-voeu">Une doua (facultatif)</label><input id="message" name="message" maxlength="300" autocomplete="off"></div>
+    <div class="vh" aria-hidden="true"><label for="site_web">Ne pas remplir</label><input id="site_web" name="site_web" tabindex="-1" autocomplete="off"></div>
+    <button class="btn or large" id="envoyer" type="submit">Envoyer ma réponse</button>
+  </form>
+  <div class="merci" id="merci" tabindex="-1" hidden>
+    <h3 class="fil" id="merci-titre"></h3><p id="merci-texte"></p>
+    <a class="btn or large" id="merci-wa" target="_blank" rel="noopener noreferrer">Envoyer sur WhatsApp</a>
+    <button class="btn trait large" id="modifier" type="button">Modifier ma réponse</button>
+  </div>
+</section>
+</main>
+<footer class="bazin">
+  <div class="pied">
+    <div><p class="gros fil" id="pied-noms"></p><p id="pied-date"></p></div>
+    <nav aria-label="Pied de page"><h2>L'invitation</h2><a href="#programme">Programme</a><a href="#lieu">Itinéraire</a><a href="#reponse">Répondre</a></nav>
+    <div><h2>Contact</h2><a id="contact" target="_blank" rel="noopener noreferrer">Écrire sur WhatsApp</a><a href="liste.html">Liste des invités</a></div>
+  </div>
+  <p class="petit" id="signe">Invitation créée par <span id="signature"></span></p>
+  <p class="petit" id="demo" hidden>Exemple de démonstration : noms, lieux, numéros et histoire fictifs. Photos Unsplash (Garrett Jackson, Lisa Marie Theck) : les personnes n'ont aucun lien avec cet exemple.</p>
+</footer>
+<nav class="barre" id="barre" aria-label="Accès rapide"><a href="#reponse">Je réponds</a><a href="#lieu">Itinéraire</a><a href="#cadeau">Cadeau</a></nav>
+<noscript><p class="bande">Activez JavaScript pour afficher cette invitation.</p></noscript>
+<script src="config.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
